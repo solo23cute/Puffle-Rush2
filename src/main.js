@@ -202,6 +202,7 @@ ui.handlers.jump = () => {
   audio.init();
   game.requestJump();
 };
+ui.handlers.jumpHold = (on) => game.setJumpHeld(on);
 ui.handlers.slide = () => {
   audio.init();
   game.requestSlide();
@@ -366,6 +367,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (game.state !== 'playing') return;
   audio.init();
   touchStart = { x: e.clientX, y: e.clientY, moved: false };
+  game.setJumpHeld(true);
   canvas.setPointerCapture?.(e.pointerId);
 });
 canvas.addEventListener('pointermove', (e) => {
@@ -383,6 +385,7 @@ canvas.addEventListener('pointermove', (e) => {
   }
 });
 const finishPointer = (e) => {
+  game.setJumpHeld(false);
   if (!touchStart) return;
   const dx = e.clientX - touchStart.x;
   const dy = e.clientY - touchStart.y;
@@ -399,6 +402,7 @@ const finishPointer = (e) => {
 };
 canvas.addEventListener('pointerup', finishPointer);
 canvas.addEventListener('pointercancel', () => {
+  game.setJumpHeld(false);
   touchStart = null;
 });
 

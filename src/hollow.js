@@ -395,6 +395,7 @@ export const POWERUPS = {
   infiniteJump: { name: 'Infinite Jump', color: '#c6ffd6', icon: '⇈', duration: 9 },
   invisible: { name: 'Ghost Bloom', color: '#d8c8ff', icon: '◌', duration: 8 },
   megaCoin: { name: 'Mega Coin', color: '#ffd34a', icon: '★', duration: 10 },
+  jetpack: { name: 'Hover Jetpack', color: '#ff9f4a', icon: '▲', duration: 7 },
 };
 
 /* ── bosses (one guards each late realm) ──────────────────────── */

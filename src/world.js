@@ -103,9 +103,11 @@ const POWER_KINDS = [
   'infiniteJump',
   'invisible',
   'megaCoin',
+  'jetpack',
 ];
 
 const POWER_COLORS = {
+  jetpack: 0xff9f4a,
   magnet: 0xff7fbf,
   shield: 0x7ee6ff,
   boost: 0xffd34a,

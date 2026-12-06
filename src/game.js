@@ -29,6 +29,7 @@ export class Game {
     this.state = 'title';
     this.input = { left: false, right: false };
     this.jumpQueued = false;
+    this.jumpHeld = false;
     this.slideQueued = false;
     this.diveQueued = false;
     this.dragSteer = 0;
@@ -349,6 +350,7 @@ export class Game {
     this.knockX = 0;
     this.onPath = true;
     this.jumpQueued = false;
+    this.jumpHeld = false;
     this.slideQueued = false;
     this.diveQueued = false;
     this.dragSteer = 0;
@@ -558,6 +560,11 @@ export class Game {
 
   requestJump() {
     if (this.state === 'playing') this.jumpQueued = true;
+  }
+
+  /* held jump button / touch: drives the Hover Jetpack thrust */
+  setJumpHeld(on) {
+    this.jumpHeld = !!on && this.state === 'playing';
   }
 
   requestSlide() {
@@ -824,6 +831,7 @@ export class Game {
     // vertical
     const zipRiding = this.mode === 'zip' && !this.zipOff;
     const gliding = this.power.glide > 0;
+    const jetting = this.power.jetpack > 0 && this.jumpHeld && !zipRiding;
     if (zipRiding) {
       p.y = THREE.MathUtils.damp(p.y, 2.55, 10, dt);
       p.vy = 0;
@@ -869,6 +877,21 @@ export class Game {
         p.vy = 0;
         p.grounded = false;
         p.jumps = 1;
+      } else if (jetting) {
+        // Hover Jetpack: hold to thrust up, capped so the Puffle stays in the sky lane
+        p.vy = Math.min(9.5, p.vy + GRAVITY * 1.7 * dt);
+        p.y = Math.min(5.2, p.y + p.vy * dt);
+        p.grounded = false;
+        p.jumps = 0;
+        if (Math.random() < dt * 40) {
+          this.particles.burst(p.x, p.y + 0.1, p.z, 2, {
+            colors: [0xff9f4a, 0xffe2a8],
+            speed: 1.2,
+            size: 0.4,
+            life: 0.35,
+            gravity: -2,
+          });
+        }
       } else if (!p.grounded) {
         p.vy -= GRAVITY * dt;
         p.y += p.vy * dt;
@@ -1102,13 +1125,37 @@ export class Game {
           this.damage(o);
           return;
         }
+        this.checkCloseCall(o, ds, p.y - 1.75);
         continue;
       }
       if (p.y < o.height + 0.12) {
         this.damage(o);
         return;
       }
+      this.checkCloseCall(o, ds, p.y - (o.height + 0.12));
     }
+  }
+
+  /* Close Call: clearing a hazard with barely any height to spare pays a bonus */
+  checkCloseCall(o, ds, clearance) {
+    if (o.nearMissed || o.kind === 'pit' || o.kind === 'branch') return;
+    if (ds > 0.05 || ds < -0.5) return;
+    if (clearance < 0 || clearance > 0.45) return;
+    o.nearMissed = true;
+    this.closeCalls = (this.closeCalls || 0) + 1;
+    this.pickupPoints += 40 * this.mult;
+    this.addCombo();
+    this.shake = Math.max(this.shake, 0.2);
+    this.audio.play('coin', { rate: 1.6, gain: 0.6 });
+    this.ui.toast(`CLOSE CALL · +${40 * this.mult}`, 'good');
+    const at = this.world.pointAt(o.s, o.lane ?? 0, 0.8);
+    this.particles.burst(at.x, at.y, at.z, 12, {
+      colors: [0xffffff, 0xffd34a],
+      speed: 3.2,
+      size: 0.6,
+      life: 0.5,
+      gravity: -2,
+    });
   }
 
   smash(o) {

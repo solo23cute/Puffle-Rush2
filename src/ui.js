@@ -218,7 +218,12 @@ export class UI {
     this.el.btnJump.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       this.handlers.jump?.();
+      this.handlers.jumpHold?.(true);
     });
+    const releaseJump = () => this.handlers.jumpHold?.(false);
+    this.el.btnJump.addEventListener('pointerup', releaseJump);
+    this.el.btnJump.addEventListener('pointercancel', releaseJump);
+    this.el.btnJump.addEventListener('pointerleave', releaseJump);
     this.el.btnSlide.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       this.handlers.slide?.();
