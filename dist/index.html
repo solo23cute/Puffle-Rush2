@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ef5c9d" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='13' r='9' fill='%23ffb3d4'/%3E%3Ccircle cx='9' cy='12' r='2.6' fill='%23fff'/%3E%3Ccircle cx='15' cy='12' r='2.6' fill='%23fff'/%3E%3Ccircle cx='9' cy='12.5' r='1.4' fill='%234a2a52'/%3E%3Ccircle cx='15' cy='12.5' r='1.4' fill='%234a2a52'/%3E%3Cpath d='M12 3l1.6 2.6L12 8l-1.6-2.4z' fill='%238ff0ff'/%3E%3C/svg%3E"
+    />
+    <title>Sprite Hollows Puffles Rush — Roll. Collect. Unlock.</title>
+    <script type="module" crossorigin src="/assets/index-ftsQGxZX.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CMtaEohZ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <!-- ═══ HUD ═══ -->
+      <div id="hud" class="layer hidden">
+        <div class="hud-top">
+          <div class="hearts" id="hearts" aria-label="lives"></div>
+
+          <div class="hud-score">
+            <div class="score" id="score">0</div>
+            <div class="hud-sub">
+              <span class="mult" id="mult">x1</span>
+              <span class="sep">•</span>
+              <span><b id="dist">0</b> m</span>
+            </div>
+          </div>
+
+          <div class="hud-wallet">
+            <div class="chip mini">
+              <span class="ico coin">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 6.5l1.7 3.4 3.8.5-2.8 2.6.7 3.7-3.4-1.9-3.4 1.9.7-3.7L6.5 10.4l3.8-.5z" /></svg>
+              </span>
+              <span id="hudCoins">0</span>
+            </div>
+            <div class="chip mini blossom">
+              <span class="ico blossom">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="7" r="3.4" /><circle cx="7" cy="12" r="3.4" /><circle cx="17" cy="12" r="3.4" />
+                  <circle cx="9.5" cy="17" r="3.4" /><circle cx="14.5" cy="17" r="3.4" /><circle cx="12" cy="12" r="2.4" />
+                </svg>
+              </span>
+              <span id="hudBlossoms">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="powers" id="powers"></div>
+
+        <div id="turnHint" class="turn-hint hidden" aria-live="polite">
+          <span class="t-arrow t-left">‹</span>
+          <b>TURN LEFT</b>
+          <span class="t-arrow t-right">›</span>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <div id="realmShift" class="realm-shift hidden">
+          <span id="realmShiftNum">REALM 1</span>
+          <b id="realmShiftName">Candy Kingdom</b>
+        </div>
+
+        <div class="controls">
+          <div class="ctrl-left">
+            <button class="round-btn arrow" id="btnLeft" aria-label="steer left">
+              <svg viewBox="0 0 48 48"><path d="M33 9 16 24l17 15z" /></svg>
+            </button>
+            <button class="round-btn arrow" id="btnRight" aria-label="steer right">
+              <svg viewBox="0 0 48 48"><path d="M15 9l17 15-17 15z" /></svg>
+            </button>
+          </div>
+
+          <div class="ctrl-right">
+            <button class="board-btn" id="btnBoard">
+              <span class="board-dot"></span>BOARD
+            </button>
+            <div class="ctrl-bottom">
+              <button class="slide-btn" id="btnSlide">SLIDE</button>
+              <button class="jump-btn" id="btnJump">JUMP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TITLE ═══ -->
+      <div id="title" class="layer">
+        <div class="title-bar">
+          <div class="wallet" id="titleWallet"></div>
+          <div class="title-actions">
+            <button class="shop-icon" data-panel="characters" aria-label="Open puffle shop">🛍</button>
+            <button class="gift-btn" id="btnGift">DAILY GIFT</button>
+            <button class="gift-btn season-btn hidden" id="btnSeason">SEASON</button>
+            <button class="gift-btn tod-btn" id="btnTod">DAY</button>
+            <button class="gift-btn plinko-btn" id="btnPlinko">PLINKO</button>
+          </div>
+        </div>
+
+        <div class="brand">
+          <div class="brand-kicker">Every Roll Counts</div>
+          <h1>Sprite Hollows<span class="brand-line">Puffles Rush</span></h1>
+          <p>Roll. Collect. Unlock.</p>
+        </div>
+
+        <div class="title-bottom">
+          <button type="button" class="char-plate" id="charPlate">
+            <div class="pf-slot" id="titleAvatar"></div>
+            <div class="char-meta">
+              <b id="charName">Forest Sprout</b>
+              <span id="charRarity">Common · every journey starts small</span>
+            </div>
+          </button>
+
+          <button class="play-btn" id="btnPlay">PLAY</button>
+
+          <div class="menu-row">
+            <button data-panel="characters"><span>✦</span>PUFFLES</button>
+            <button data-panel="realms"><span>❁</span>REALMS</button>
+            <button data-panel="pets"><span>❥</span>TEAM</button>
+            <button data-panel="missions"><span>✓</span>DAILY</button>
+          </div>
+
+          <div class="best"><span>best</span><b id="bestDist">0 m</b><i></i><b id="bestScore">0</b></div>
+          <div class="collect-line" id="collectLine">COLLECTION 0%</div>
+        </div>
+      </div>
+
+      <!-- ═══ COLLECTION / SHOP / MISSIONS ═══ -->
+      <div id="panel" class="layer hidden">
+        <div class="sheet">
+          <div class="sheet-head">
+            <div class="sheet-title" id="sheetTitle">The Hollow</div>
+            <div class="sheet-wallet" id="sheetWallet"></div>
+            <button class="close-btn" id="panelClose" aria-label="close">✕</button>
+          </div>
+          <div class="tabs" id="panelTabs">
+            <button data-tab="characters">Puffles</button>
+            <button data-tab="variants">Variants</button>
+            <button data-tab="realms">Biomes</button>
+            <button data-tab="codex">Codex</button>
+            <button data-tab="pets">Team</button>
+            <button data-tab="trails">Trails</button>
+            <button data-tab="boards">Boards</button>
+            <button data-tab="missions">Daily</button>
+            <button data-tab="leaderboard">Ranks</button>
+            <button data-tab="achievements">Goals</button>
+            <button data-tab="profile">Profile</button>
+          </div>
+          <div class="sheet-body" id="panelBody"></div>
+        </div>
+      </div>
+
+      <!-- ═══ RESULTS ═══ -->
+      <div id="over" class="layer hidden">
+        <div class="panel-card">
+          <h2 id="overTitle">Run ended</h2>
+          <p class="sub" id="overSub">the hollow keeps your petals</p>
+
+          <div class="stat-grid">
+            <div class="stat"><span>Distance</span><b id="rDist">0 m</b></div>
+            <div class="stat"><span>Crystals</span><b id="rBlossoms">0</b></div>
+            <div class="stat"><span>Stars</span><b id="rCoins">0</b></div>
+            <div class="stat"><span>Score</span><b id="rScore">0</b></div>
+          </div>
+          <div class="gate-line" id="gateLine"></div>
+
+          <button class="revive-btn" id="btnRevive">REVIVE · <b id="reviveKeys">1</b> KEY</button>
+          <button class="play-btn" id="btnAgain">RUN AGAIN</button>
+          <button class="ghost-btn" id="btnHome">HOME</button>
+        </div>
+      </div>
+
+      <!-- ═══ PAUSE ═══ -->
+      <div id="pause" class="layer hidden">
+        <div class="panel-card small">
+          <h2>Paused</h2>
+          <p class="sub">catch your breath</p>
+          <div class="mini-missions" id="pauseMissions"></div>
+          <button class="play-btn" id="btnResume">RESUME</button>
+          <button class="ghost-btn" id="btnQuit">QUIT RUN</button>
+        </div>
+      </div>
+
+      <!-- ═══ LOADER ═══ -->
+      <div id="loading" class="layer">
+        <div class="loader">
+          <div class="loader-blossom"></div>
+          <p>waking the hollow…</p>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

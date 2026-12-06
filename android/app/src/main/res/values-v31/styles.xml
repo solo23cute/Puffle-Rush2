@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        API 31+ launch theme. On Android 12 and later the platform draws its own
+        splash screen (288 dp canvas / 192 dp icon) on top of the window, so the
+        full-bleed @drawable/splash PNG would sit behind it and the logo would
+        visibly change size at hand-off. Here the window background is the same
+        solid @color/splashBackground that windowSplashScreenBackground uses, so
+        there is only one logo on screen and the hand-off is seamless.
+
+        Styles do not merge across resource qualifiers, so this repeats every
+        item from values/styles.xml with only android:background changed.
+    -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:background">@color/splashBackground</item>
+        <item name="android:statusBarColor">@color/splashBackground</item>
+        <item name="android:navigationBarColor">@color/splashBackground</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="windowSplashScreenBackground">@color/splashBackground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
