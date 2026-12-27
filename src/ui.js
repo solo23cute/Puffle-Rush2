@@ -156,6 +156,7 @@ export class UI {
     }
     this.filter = { type: 'all', owned: false };
     this.limit = 60;
+    this.realmPage = 0;
     this.detail = null;
 
     this.el.panelBody.addEventListener('click', (e) => {
@@ -212,6 +213,12 @@ export class UI {
       if (team) {
         const ok = this.handlers.team?.(team.dataset.team);
         if (ok === false) this.toast('TEAM IS FULL (5)', 'bad');
+        this.renderPanel();
+        return;
+      }
+      const realmPage = e.target.closest('[data-realm-page]');
+      if (realmPage) {
+        this.realmPage = Math.max(0, Number(realmPage.dataset.realmPage) || 0);
         this.renderPanel();
         return;
       }
@@ -743,7 +750,13 @@ export class UI {
 
   renderRealms(d) {
     const current = d.realm || 0;
-    this.el.panelBody.innerHTML = `<div class="realm-list">${BIOMES.map((b, i) => {
+    const pageSize = 50;
+    const totalPages = Math.ceil(BIOMES.length / pageSize);
+    this.realmPage = Math.min(this.realmPage, Math.max(0, totalPages - 1));
+    const startIndex = this.realmPage * pageSize;
+    const visibleBiomes = BIOMES.slice(startIndex, startIndex + pageSize);
+    this.el.panelBody.innerHTML = `<div class="realm-list">${visibleBiomes.map((b, localIndex) => {
+      const i = startIndex + localIndex;
       const open = i <= current;
       const clears = (d.mastery && d.mastery[b.id]) || 0;
       const boss = BOSSES[clears > 0 && b.bossAlt ? b.bossAlt : b.boss];
@@ -753,7 +766,7 @@ export class UI {
           <span class="realm-idx">REALM ${i + 1}</span>
           <h3>${b.name}</h3>
           <p>${b.biome} · ${b.weather.join(' / ')}</p>
-          ${b.galaxyId ? `<p>WORLDS ${b.worldStart.toLocaleString()}–${b.worldEnd.toLocaleString()} · 100 portal stages · Dish power ${b.galaxyId}</p>` : ''}
+          ${b.galaxyId ? `<p>GALAXY ${b.galaxyId} · WORLD ${b.worldId.toLocaleString()} · DISH POWER ${b.dishId}</p>` : ''}
           <div class="realm-boss">${boss ? 'BOSS · ' + boss.name : 'no guardian'}${clears ? ` · CLEARED ×${clears}` : ''}</div>
         </div>
         ${open
@@ -761,7 +774,8 @@ export class UI {
           : `<button class="cta locked-btn" disabled>LOCKED</button>`}
       </div>`;
     }).join('')}</div>
-    <div class="sheet-note">Clear a realm's portal to unlock the next. Your furthest realm is Realm ${current + 1}.</div>`;
+    <div class="realm-pagination"><button class="cta ghost" data-realm-page="${Math.max(0, this.realmPage - 1)}" ${this.realmPage === 0 ? 'disabled' : ''}>PREVIOUS</button><span>PAGE ${this.realmPage + 1} / ${totalPages} · ${BIOMES.length.toLocaleString()} PLAYABLE WORLDS</span><button class="cta ghost" data-realm-page="${Math.min(totalPages - 1, this.realmPage + 1)}" ${this.realmPage >= totalPages - 1 ? 'disabled' : ''}>NEXT</button></div>
+    <div class="sheet-note">Clear a realm's portal to unlock the next. Your furthest realm is Realm ${current + 1}. Galaxy portals group 100 worlds each; each world has its own course theme and dish power-up.</div>`;
   }
 
   /* ── codex ────────────────────────────────────────────────── */
