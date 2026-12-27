@@ -37,6 +37,18 @@ export function cosmosDish(id) {
   return { id:n+1, name:DISH_BASES[n%20]+' '+DISH_STYLES[Math.floor(n/20)%20], kind, worldId:world.id, world:world.name, galaxy:world.galaxy, effect:POWER_EFFECTS[n%POWER_EFFECTS.length], duration:6+(n%7), potency:1+(n%4) };
 }
 export function cosmosPowerUpForWorld(worldId) { const w=cosmosWorld(worldId); return cosmosDish(w.dishId); }
+export function cosmosWorldBiome(id) {
+  const w = cosmosWorld(id), g = cosmosGalaxy(w.galaxyId);
+  const palettes = [
+    {grass:'#7ee04e',grassAlt:'#6bd23f',dirt:'#c98a62',rock:'#ff9ecf',rockDark:'#e0709f',leaf:'#58d84a',leafDark:'#3fbf3d',blossom:'#ff9ecf',crystal:'#ffd36e',sky:'#ffd6ea',fog:'#ffe0f0'},
+    {grass:'#b6e84a',grassAlt:'#9fd83a',dirt:'#6a7a3a',rock:'#8fae4a',rockDark:'#5f7a2a',leaf:'#c6ff4a',leafDark:'#8fbf2a',blossom:'#e0ff7a',crystal:'#c6ff4a',sky:'#dfffc4',fog:'#d2f0b0'},
+    {grass:'#7ef0d6',grassAlt:'#63e0c6',dirt:'#6a7ac0',rock:'#8fa8e8',rockDark:'#5f78c0',leaf:'#7ee8d8',leafDark:'#5fc0b8',blossom:'#c6fff6',crystal:'#8ff0ff',sky:'#d8f6ff',fog:'#c6ecff'},
+    {grass:'#dff6ff',grassAlt:'#c6ecff',dirt:'#9fb8d6',rock:'#b0cbe8',rockDark:'#8aa4c8',leaf:'#d8f4ff',leafDark:'#a8d0e8',blossom:'#ffffff',crystal:'#a8f0ff',sky:'#eaf8ff',fog:'#d8eefc'}
+  ];
+  const p = palettes[index(w.galaxyId,4)];
+  return { id:'cosmos-world-'+String(w.id).padStart(5,'0'), name:w.name, biome:g.name+' · '+w.element+' world', blurb:'Galaxy '+g.id+' · World '+w.id+' · generated portal stage', weather:['Starfall','Aurora Winds','Cosmic Rain'], boss:'', ...p, galaxyId:g.id, worldId:w.id, dishId:w.dishId };
+}
+
 export function cosmosGalaxyBiome(id) {
   const g=cosmosGalaxy(id), palette=COLORS[index(id,10)];
   const palettes=[
