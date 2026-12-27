@@ -746,6 +746,7 @@ export class UI {
           <span class="realm-idx">REALM ${i + 1}</span>
           <h3>${b.name}</h3>
           <p>${b.biome} · ${b.weather.join(' / ')}</p>
+          ${b.galaxyId ? `<p>WORLDS ${b.worldStart.toLocaleString()}–${b.worldEnd.toLocaleString()} · 100 portal stages · Dish power ${b.galaxyId}</p>` : ''}
           <div class="realm-boss">${boss ? 'BOSS · ' + boss.name : 'no guardian'}${clears ? ` · CLEARED ×${clears}` : ''}</div>
         </div>
         ${open
