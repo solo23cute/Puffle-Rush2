@@ -183,7 +183,7 @@ export class World {
     const b = BIOMES[index % BIOMES.length];
     this.biome = b;
     this.biomeIndex = index;
-    this.cosmosWorldId = b.worldStart || 0;
+    this.cosmosWorldId = b.worldId || b.worldStart || 0;
     M.floor.color.set(b.rock).lerp(WHITE, 0.66);
     M.floorAlt.color.set(b.rock).lerp(WHITE, 0.56);
     M.base.color.set(b.rockDark).multiplyScalar(0.72);
