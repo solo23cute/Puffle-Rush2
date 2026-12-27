@@ -159,6 +159,13 @@ export class UI {
     this.detail = null;
 
     this.el.panelBody.addEventListener('click', (e) => {
+      const bloodlineButton = e.target.closest('[data-cosmos-bloodline]');
+      if (bloodlineButton) {
+        const input = document.getElementById('cosmosBloodlineId');
+        const id = Math.max(1, Math.min(1000000, Number(input?.value) || 1));
+        this.handlers.cosmosBloodline?.(id);
+        return;
+      }
       const buy = e.target.closest('[data-buy]');
       if (buy) {
         const [kind, id] = buy.dataset.buy.split(':');
@@ -778,7 +785,10 @@ export class UI {
       <h4 class="codex-h">Bosses</h4><div class="codex-pills">${bosses}</div>
       <h4 class="codex-h">Evolution</h4><div class="codex-pills">${stages}</div>
       <h4 class="codex-h">Skills</h4><div class="codex-grid">${skills}</div>
-      <h4 class="codex-h">Collectibles</h4><div class="codex-pills">${curr}</div>`;
+      <h4 class="codex-h">Collectibles</h4><div class="codex-pills">${curr}</div>
+      <h4 class="codex-h">Millionfold Bloodline Scanner</h4>
+      <p class="sheet-note">Look up any of the 1,000,000 procedural Puffle bloodlines by stable number. The same number always creates the same Puffle.</p>
+      <div class="codex-row"><input id="cosmosBloodlineId" type="number" min="1" max="1000000" value="1" inputmode="numeric" aria-label="Puffle bloodline number"><button class="cta" data-cosmos-bloodline>DISCOVER PUFFLE</button></div>`;
   }
 
   /* ── companion team ───────────────────────────────────────── */
