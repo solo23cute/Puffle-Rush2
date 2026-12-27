@@ -8,11 +8,11 @@ import { AudioEngine } from './audio.js';
 import { Save, currentSeason } from './save.js';
 import { softCircleTexture } from './shapes.js';
 import { getSpecies, getTrail, getBoard, BIOMES } from './catalog.js';
-import { cosmosGalaxyBiome, COSMOS_COUNTS, cosmosWorld, cosmosDish } from './armyverse-cosmos.js';
+import { cosmosWorldBiome, COSMOS_COUNTS, cosmosWorld, cosmosDish } from './armyverse-cosmos.js';
 
 // Each of the 100 Armyverse galaxies is a playable realm; each owns 100 generated worlds.
-export const ARMYVERSE_GALAXY_REALMS = Array.from({ length: COSMOS_COUNTS.galaxies }, (_, i) => cosmosGalaxyBiome(i + 1));
-BIOMES.push(...ARMYVERSE_GALAXY_REALMS);
+export const ARMYVERSE_PLAYABLE_WORLDS = Array.from({ length: COSMOS_COUNTS.worlds }, (_, i) => cosmosWorldBiome(i + 1));
+BIOMES.push(...ARMYVERSE_PLAYABLE_WORLDS);
 
 /* ── mobile only ──────────────────────────────────────────────── */
 // This game ships as a phone/tablet experience. A browser with a fine
@@ -243,8 +243,8 @@ ui.handlers.startRealm = (i) => {
   const realm = BIOMES[i];
   if (realm?.galaxyId) {
     save.d.cosmosGalaxyId = realm.galaxyId;
-    save.d.startWorldId = realm.worldStart;
-    save.d.cosmosDishId = cosmosWorld(realm.worldStart).dishId;
+    save.d.startWorldId = realm.worldId;
+    save.d.cosmosDishId = cosmosWorld(realm.worldId).dishId;
   }
   save.persist();
   ui.toast('PORTAL ALIGNED', 'good');
