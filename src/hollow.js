@@ -1,3 +1,4 @@
+import { cosmosBloodline } from './armyverse-cosmos.js';
 /**
  * Sprite Hollow: Puffle Rush Realms
  * The universe data — puffle types, rarities, shiny forms, evolution stages,
@@ -548,6 +549,7 @@ export function puffleId(typeId, rarity, shiny = '') {
 const cache = new Map();
 
 export function getPuffle(id) {
+  if (String(id).startsWith('cosmos.')) return cosmosBloodline(Number(String(id).split('.')[1]));
   if (cache.has(id)) return cache.get(id);
   const special = SPECIALS.find((s) => s.id === id);
   if (special) {
