@@ -251,6 +251,19 @@ ui.handlers.startRealm = (i) => {
   ui.showTitle(game.titleState());
 };
 
+ui.handlers.cosmosBloodline = (bloodlineId) => {
+  const id = `cosmos.${bloodlineId}`;
+  const item = getSpecies(id);
+  if (!save.d.species.includes(id)) save.d.species.push(id);
+  save.d.selectedSpecies = id;
+  save.persist();
+  game.setSpecies(id);
+  game.buildPets();
+  ui.closePanel();
+  ui.showTitle(game.titleState());
+  ui.toast(`${item.name.toUpperCase()} DISCOVERED`, 'good');
+};
+
 ui.handlers.featured = (id) => {
   const item = getSpecies(id);
   if (save.owns('species', id)) {
