@@ -22,7 +22,7 @@ export function cosmosBloodline(id) {
   const name=[TA[n%100],TB[Math.floor(n/100)%100],TC[Math.floor(n/10000)%100]].join(' ');
   const rarity=['common','uncommon','rare','epic','legendary','mythic','ancient','divine','cosmic','celestial'][seed%10];
   const c=COLORS[seed%COLORS.length], a=COLORS[(seed>>>5)%COLORS.length];
-  return { id:'cosmos.'+(n+1), bloodlineId:n+1, name, element, rarity, body:[c,a], fluff:c, belly:'#fff0f6', cheek:'#ffb3c9', iris:COLORS[(seed>>>9)%COLORS.length], crystal:a, aura:a, accessory:['crystal','crown','star','halo','leaf','comet'][seed%6], price:0, currency:'coins', starter:true, stats:{speed:1.05,luck:1.05,charm:1.05}, skill:['Nova Burst','Gravity Warp','Starbeam','Tide Surge','Prism Ward'][seed%5], rainbow:seed%97===0, familyId:Math.floor(n/30)+1, galaxyId:Math.floor(n/10000)+1, worldId:Math.floor(n/100)+1 };
+  return { id:'cosmos.'+(n+1), bloodlineId:n+1, name, element, rarity, body:[c,a], fluff:c, belly:'#fff0f6', cheek:'#ffb3c9', iris:COLORS[(seed>>>9)%COLORS.length], crystal:a, aura:a, accessory:['crystal','crown','star','halo','leaf','comet'][seed%6], price:0, currency:'coins', starter:true, stats:{speed:1.05,luck:1.05,charm:1.05}, skill:['Nova Burst','Gravity Warp','Starbeam','Tide Surge','Prism Ward'][seed%5], rainbow:seed%97===0, familyId:n+1, modelFamilyId:(n%300)+1, galaxyId:Math.floor(n/10000)+1, worldId:Math.floor(n/100)+1 };
 }
 export function cosmosGalaxy(id) {
   const n=index(id,100), name=TA[n]+' Spiral', element=ELEMENTS[n%ELEMENTS.length];
