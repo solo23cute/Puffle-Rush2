@@ -14,6 +14,7 @@ import {
 import { buildPuffle, disposePuffle, animatePuffle } from './puffle.js';
 import { softCircleTexture } from './shapes.js';
 import { LANE_W } from './world.js';
+import { cosmosDish } from './armyverse-cosmos.js';
 
 /* Temple Run tuning: one jump, snappy lanes, speed that creeps up with distance. */
 const GRAVITY = 27;
@@ -1239,6 +1240,7 @@ export class Game {
       this.save.missionProgress('pickups', 1);
     } else if (pk.kind === 'power') {
       this.applyPower(pk.powerKind, pk);
+      if (pk.dishId) this.ui.toast(`${cosmosDish(pk.dishId).name.toUpperCase()} POWER!`, 'good');
     }
   }
 
