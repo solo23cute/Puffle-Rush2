@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { BIOMES } from './catalog.js';
 import { BLOSSOM_GEO, BLOSSOM_CORE_GEO } from './shapes.js';
+import { cosmosPowerUpForWorld } from './armyverse-cosmos.js';
 
 /**
  * Temple Trail — a lane-based endless causeway in the style of Temple Run.
@@ -139,6 +140,7 @@ export class World {
     this.gates = [];
     this.biomeIndex = 0;
     this.biome = BIOMES[0];
+    this.cosmosWorldId = 0;
     this.time = 0;
     this.playerS = 0;
     this.coinMat = new THREE.SpriteMaterial({
@@ -181,6 +183,7 @@ export class World {
     const b = BIOMES[index % BIOMES.length];
     this.biome = b;
     this.biomeIndex = index;
+    this.cosmosWorldId = b.worldStart || 0;
     M.floor.color.set(b.rock).lerp(WHITE, 0.66);
     M.floorAlt.color.set(b.rock).lerp(WHITE, 0.56);
     M.base.color.set(b.rockDark).multiplyScalar(0.72);
@@ -706,7 +709,9 @@ export class World {
     if (this.nextPower < p.s1) {
       const at = Math.max(this.nextPower, p.s0 + 8);
       if (at < p.s1 - 5) {
-        this.addPickup('power', at, pick([-1, 0, 1]), 1.15, pick(POWER_KINDS));
+        const worldId = this.cosmosWorldId ? ((this.cosmosWorldId - 1 + Math.floor(at / 300)) % 10000) + 1 : ((Math.floor(at / 300) % 10000) + 1);
+        const dishPower = cosmosPowerUpForWorld(worldId);
+        this.addPickup('power', at, pick([-1, 0, 1]), 1.15, dishPower.effect, dishPower.id);
         this.nextPower = at + rand(300, 480);
       }
     }
@@ -882,7 +887,7 @@ export class World {
     this.obstacles.push({ kind, s, lane, width, height, mesh: g, cleared: false, spin: 0 });
   }
 
-  addPickup(kind, s, lane, y, powerKind = 'magnet') {
+  addPickup(kind, s, lane, y, powerKind = 'magnet', dishId = 0) {
     let mesh;
     let baseY = y;
     if (kind === 'coin') {
@@ -944,6 +949,7 @@ export class World {
     this.pickups.push({
       kind,
       powerKind,
+      dishId,
       s,
       lane,
       y: baseY,
