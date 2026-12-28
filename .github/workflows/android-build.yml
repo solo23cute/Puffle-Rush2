@@ -64,7 +64,7 @@ jobs:
           "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Build debug APK and unit tests
         working-directory: android
-        run: ./gradlew --no-daemon --stacktrace assembleDebug testDebugUnitTest
+        run: chmod +x gradlew && ./gradlew --no-daemon --stacktrace assembleDebug testDebugUnitTest
       - name: Verify APK
         run: |
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
